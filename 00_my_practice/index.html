@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Clean Class Example</title>
+  </head>
+  <body>
+    <h1>Open DevTools Console (F12) and type: myPack</h1>
+
+    <script>
+      class Backpack {
+        constructor(name, volume) {
+          this.name = name;
+          this.volume = volume;
+        }
+
+        openLid() {
+          console.log("Lid opened");
+        }
+
+        closeLid() {
+          console.log("Lid closed");
+        }
+      }
+
+      const myPack = new Backpack("Everyday Pack", 30);
+    </script>
+  </body>
+</html>

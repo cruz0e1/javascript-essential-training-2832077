@@ -20,3 +20,18 @@ const backpack = {
     this.strapLength.right = lengthRight;
   },
 };
+
+// console.log("The backpack object:", backpack);
+// console.log("The pocketNum value:", backpack.pocketNum);
+// console.log("The strapLength value:", backpack.strapLength.left);
+
+// var query = "pocketNum";
+// console.log("The pocketNum value:", backpack[query]);
+
+// var prop1 = "strapLength";
+// var prop2 = "left";
+// console.log("The strapLength value:", backpack[prop1][prop2]);
+
+for (const [key, value] of Object.entries(backpack.strapLength)) {
+  console.log(`${key}: ${value}`);
+}

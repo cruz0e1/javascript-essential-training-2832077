@@ -13,8 +13,27 @@ const everydayPack = new Backpack(
   26,
   26,
   false,
-  "December 5, 2018 15:00:00 PST"
+  "December 5, 2018 15:00:00 PST",
 );
+
+const content = `
+    <main>
+      <article>
+        <h1>${everydayPack.name}</h1>
+        <ul>
+          <li>Volume: ${everydayPack.volume}</li>
+          <li>Color: ${everydayPack.color}</li>
+          <li>Age: ${everydayPack.backpackAge()}</li>
+          <li>Number of pockets: ${everydayPack.pocketNum}</li>
+          <li>Left strap length: ${everydayPack.leftStrapLength}</li>
+          <li>Right strap length: ${everydayPack.rightStrapLength}</li>
+          <li>Lid status: ${everydayPack.lidOpen ? "Open" : "Closed"}</li>
+        </ul>
+      </article>
+    </main>
+`;
+
+document.body.innerHTML = content;
 
 console.log("The everydayPack object:", everydayPack);
 console.log("The pocketNum value:", everydayPack.pocketNum);
