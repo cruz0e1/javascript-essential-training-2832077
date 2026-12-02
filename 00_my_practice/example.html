@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>GearShop — Semantic HTML5 Blueprint</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: system-ui, sans-serif;
+      }
+      body {
+        margin: 0;
+        background: #f4f6f8;
+        color: #1f2937;
+      }
+
+      /* 1. Header & Nav */
+      .site-header {
+        background: #111827;
+        color: #fff;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .site-header h1 {
+        margin: 0;
+        font-size: 1.5rem;
+      }
+      .site-header ul {
+        list-style: none;
+        display: flex;
+        gap: 1.5rem;
+        margin: 0;
+        padding: 0;
+      }
+      .site-header a {
+        color: #93c5fd;
+        text-decoration: none;
+      }
+
+      /* 2. Main + Sidebar 2-Column Grid */
+      .page-layout-grid {
+        display: grid;
+        grid-template-columns: 3fr 1fr;
+        gap: 2rem;
+        max-width: 1100px;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+      }
+
+      /* 3. Side-by-Side Product Cards */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.5rem;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 1.25rem;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .card-header h3 {
+        margin: 0;
+      }
+      .badge {
+        background: #dbeafe;
+        color: #1e40af;
+        font-size: 0.75rem;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-weight: 600;
+      }
+
+      /* 4. Figure & Placeholder Image Box */
+      figure {
+        margin: 1rem 0;
+        background: #f9fafb;
+        border: 1px dashed #cbd5e1;
+        border-radius: 6px;
+        padding: 0.75rem;
+        text-align: center;
+      }
+      figcaption {
+        font-size: 0.85rem;
+        color: #6b7280;
+        margin-top: 0.5rem;
+      }
+
+      /* 5. Pricing & Card Footer */
+      .price-before-vat {
+        font-size: 0.85rem;
+        color: #6b7280;
+      }
+      .price-total {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin: 0.25rem 0 1rem;
+      }
+      .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #f3f4f6;
+        padding-top: 0.75rem;
+      }
+      button {
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        padding: 0.5rem 0.9rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button:hover {
+        background: #1d4ed8;
+      }
+
+      /* 6. Aside Sidebar & Site Footer */
+      .promo-sidebar {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 1.25rem;
+        height: fit-content;
+      }
+      .site-footer {
+        background: #1f2937;
+        color: #9ca3af;
+        text-align: center;
+        padding: 1.5rem;
+        margin-top: 3rem;
+      }
+      .site-footer a {
+        color: #d1d5db;
+        margin: 0 0.75rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. PAGE-LEVEL HEADER: Site branding & top navigation -->
+    <header class="site-header">
+      <h1>GearShop</h1>
+      <nav aria-label="Main Navigation">
+        <ul>
+          <li><a href="#featured">Featured Packs</a></li>
+          <li><a href="#accessories">Accessories</a></li>
+          <li><a href="#cart">Cart (2)</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Generic DIV used purely for CSS Grid/Flexbox layout (main column + sidebar) -->
+    <div class="page-layout-grid">
+      <!-- 2. MAIN: The single primary content area of the page -->
+      <main>
+        <!-- 3. SECTION: Thematic group #1 -->
+        <section id="featured">
+          <h2>Featured Backpacks</h2>
+
+          <!-- Generic DIV used as a CSS Flexbox/Grid row to line cards up side-by-side -->
+          <div class="card-grid">
+            <!-- 4. ARTICLE #1: A standalone product card (has its own header & footer!) -->
+            <article class="card">
+              <header class="card-header">
+                <h3>Everyday Backpack</h3>
+                <span class="badge">Bestseller</span>
+              </header>
+
+              <!-- 5. FIGURE + FIGCAPTION: Product photo + its official caption -->
+              <figure>
+                <img src="everyday-pack.jpg" alt="Grey 30L Everyday Backpack" />
+                <figcaption>30L waterproof canvas in Slate Grey</figcaption>
+              </figure>
+
+              <!-- Generic DIV for domain-specific pricing/specs layout -->
+              <div class="price-box">
+                <div class="price-before-vat">€120.00 ex. VAT</div>
+                <div class="price-total">€147.60 inc. VAT</div>
+              </div>
+
+              <footer class="card-footer">
+                <button type="button">Add to Cart</button>
+                <a href="/packs/everyday" target="_blank">Open in New Tab</a>
+              </footer>
+            </article>
+
+            <!-- ARTICLE #2: Second standalone product card in the same grid -->
+            <article class="card">
+              <header class="card-header">
+                <h3>Trail Runner 15L</h3>
+                <span class="badge">New</span>
+              </header>
+
+              <figure>
+                <img src="trail-pack.jpg" alt="Black 15L Trail Pack" />
+                <figcaption>15L ultralight ripstop nylon</figcaption>
+              </figure>
+
+              <div class="price-box">
+                <div class="price-before-vat">€80.00 ex. VAT</div>
+                <div class="price-total">€98.40 inc. VAT</div>
+              </div>
+
+              <footer class="card-footer">
+                <button type="button">Add to Cart</button>
+                <a href="/packs/trail" target="_blank">Open in New Tab</a>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION #2: Another thematic group inside <main> -->
+        <section id="accessories">
+          <h2>Rain Covers & Straps</h2>
+          <p>Modular add-ons compatible with all GearShop packs.</p>
+        </section>
+      </main>
+
+      <!-- 6. ASIDE: Tangential sidebar content next to <main> -->
+      <aside class="promo-sidebar">
+        <h2>Free Shipping</h2>
+        <p>
+          Orders over €100 qualify for free express delivery across Ireland.
+        </p>
+        <nav aria-label="Filter by Size">
+          <ul>
+            <li><a href="?size=15l">15L Packs</a></li>
+            <li><a href="?size=30l">30L Packs</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+
+    <!-- 7. PAGE-LEVEL FOOTER: Global copyright & legal links -->
+    <footer class="site-footer">
+      <p>&copy; 2026 GearShop Ltd.</p>
+      <nav aria-label="Footer Links">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>

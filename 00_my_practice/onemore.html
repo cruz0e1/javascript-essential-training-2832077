@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PC Parts Catalog — Nested Loops & data-* Demo</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: system-ui, sans-serif;
+      }
+      body {
+        margin: 0;
+        padding: 2rem;
+        background: #f3f4f6;
+        color: #1f2937;
+      }
+      main {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      /* Level 1: Category (Excel Sheet) */
+      .category-section {
+        background: #fff;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+      .category-header {
+        border-bottom: 2px solid #2563eb;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1.25rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .category-header h2 {
+        margin: 0;
+        color: #1e3a8a;
+      }
+
+      /* Level 2: Subcategory Grid (Excel Columns) */
+      .subcategory-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.25rem;
+      }
+      .subcategory-box {
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 1rem;
+      }
+      .subcategory-box h3 {
+        margin: 0 0 0.75rem;
+        font-size: 1.05rem;
+        color: #374151;
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 0.4rem;
+      }
+
+      /* Level 3: Product List (Excel Rows) */
+      .product-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .product-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 0.6rem;
+        border-radius: 6px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        margin-bottom: 0.5rem;
+      }
+      .product-price {
+        font-weight: 700;
+        color: #059669;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="catalog-root">
+      <!-- JavaScript will inject all 3 nested levels right here -->
+    </main>
+
+    <script>
+      // 1. HARDCODED DATA STRUCTURE (Simulating: Sheets -> Columns -> Rows)
+      const catalog = [
+        {
+          category: "Monitors",
+          subcategories: [
+            {
+              name: "OLED Panels",
+              products: [
+                { sku: "MON-101", name: 'LG UltraGear 27" 240Hz', price: 799 },
+                { sku: "MON-102", name: 'Alienware AW3423DWF 34"', price: 899 },
+                {
+                  sku: "MON-103",
+                  name: "ASUS ROG Swift PG32UCDM",
+                  price: 1199,
+                },
+              ],
+            },
+            {
+              name: "IPS Gaming",
+              products: [
+                { sku: "MON-201", name: "Dell G2724D 1440p", price: 249 },
+                { sku: "MON-202", name: "Gigabyte M27Q 170Hz", price: 279 },
+              ],
+            },
+            {
+              name: "Ultrawide",
+              products: [
+                { sku: "MON-301", name: 'LG 34WN80C-B 34"', price: 399 },
+                { sku: "MON-302", name: 'Samsung Odyssey G9 49"', price: 1399 },
+              ],
+            },
+          ],
+        },
+        {
+          category: "Motherboards",
+          subcategories: [
+            {
+              name: "AMD AM5",
+              products: [
+                {
+                  sku: "MB-301",
+                  name: "MSI MAG B650 Tomahawk WiFi",
+                  price: 219,
+                },
+                { sku: "MB-302", name: "ASUS ROG Strix X670E-E", price: 449 },
+                { sku: "MB-303", name: "ASRock B650M Pro RS", price: 149 },
+              ],
+            },
+            {
+              name: "Intel LGA1700",
+              products: [
+                {
+                  sku: "MB-401",
+                  name: "Gigabyte Z790 AORUS Elite AX",
+                  price: 259,
+                },
+                { sku: "MB-402", name: "MSI PRO B760M-A WiFi", price: 159 },
+              ],
+            },
+          ],
+        },
+        {
+          category: "Storage",
+          subcategories: [
+            {
+              name: "NVMe Gen4 SSD",
+              products: [
+                { sku: "SSD-501", name: "Samsung 990 Pro 2TB", price: 169 },
+                { sku: "SSD-502", name: "WD Black SN850X 1TB", price: 95 },
+                { sku: "SSD-503", name: "Crucial T500 2TB", price: 155 },
+              ],
+            },
+            {
+              name: "High-Capacity HDD",
+              products: [
+                {
+                  sku: "HDD-601",
+                  name: "Seagate IronWolf 8TB NAS",
+                  price: 199,
+                },
+                { sku: "HDD-602", name: "WD Red Plus 4TB", price: 109 },
+              ],
+            },
+          ],
+        },
+      ];
+
+      // 2. RENDER ENGINE (3 Embedded Loops matching Sheet -> Column -> Row)
+      const root = document.querySelector("#catalog-root");
+      let finalHTML = "<h1>PC Hardware Catalog</h1>";
+
+      // Level 1 Loop: Categories (Sheets)
+      catalog.forEach((catObj, catIndex) => {
+        finalHTML += `
+        <section class="category-section" data-category="${
+          catObj.category
+        }" data-sheet-index="${catIndex + 1}">
+          <header class="category-header">
+            <h2>${catIndex + 1}. ${catObj.category}</h2>
+            <span>${catObj.subcategories.length} Subcategories</span>
+          </header>
+          <div class="subcategory-grid">
+      `;
+
+        // Level 2 Loop: Subcategories (Columns)
+        catObj.subcategories.forEach((subObj, subIndex) => {
+          finalHTML += `
+          <div class="subcategory-box" data-subcategory="${
+            subObj.name
+          }" data-col-index="${subIndex + 1}">
+            <h3>${subObj.name}</h3>
+            <ul class="product-list">
+        `;
+
+          // Level 3 Loop: Products (Rows)
+          subObj.products.forEach((prod, rowIndex) => {
+            finalHTML += `
+            <li class="product-item" data-sku="${prod.sku}" data-row-index="${
+              rowIndex + 1
+            }">
+              <span>${prod.name}</span>
+              <span class="product-price">€${prod.price}</span>
+            </li>
+          `;
+          });
+
+          finalHTML += `
+            </ul>
+          </div>
+        `;
+        });
+
+        finalHTML += `
+          </div>
+        </section>
+      `;
+      });
+
+      // Inject the completed HTML string into <main> in a single DOM write
+      root.innerHTML = finalHTML;
+    </script>
+  </body>
+</html>
