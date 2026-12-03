@@ -1,0 +1,16 @@
+#taskList {
+  list-style: none;
+  padding: 0;
+  max-width: 320px;
+}
+
+#taskList li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+#taskList li span {
+  flex: 1;
+}

@@ -23,5 +23,7 @@ const renderPack = function (currentPack) {
   return newArticle;
 };
 
+const theArticle = renderPack(greenPack);
+console.log(theArticle);
 const main = document.querySelector("main");
-main.append(renderPack(greenPack));
+main.append(theArticle);
